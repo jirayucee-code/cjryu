@@ -1,0 +1,26 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python314\python.exe
+
+
+1. สร้าง Project ก่อน
+django-admin startproject myproject .
+        ↓
+2. ค่อยสร้าง App
+python manage.py startapp products
+python manage.py startapp cart
+python manage.py startapp orders
+
+ 
+                                         คำสั่ง                                                                                        ความหมาย
+python manage.py startapp app_general  คำสั่งนี้ การ สร้าง App ใหม่ ชื่อว่า app_general ใน Django 
+
+app_general/
+├── migrations/        ← เก็บประวัติการเปลี่ยนแปลง Database
+│   └── __init__.py
+├── __init__.py        ← บอกว่านี่คือ Python package
+├── admin.py           ← ลงทะเบียน Model เข้า Admin Panel
+├── apps.py            ← config ของ App นี้
+├── models.py          ← เขียนโครงสร้างฐานข้อมูล
+├── tests.py           ← เขียน Unit Test
+└── views.py           ← Logic การทำงาน
+
+

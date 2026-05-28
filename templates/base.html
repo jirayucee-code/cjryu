@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}อินเตอร์พลาน่า{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Athiti', sans-serif; font-weight: 300; }
+        body { background: #f5f5f5; color: #333; }
+
+        /* Navbar */
+        nav {
+            background: #0055A5;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { color: white; font-size: 24px; font-weight: 700; }
+        .logo span { color: #F5A623; font-weight: 300; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+        .nav-links a:hover { color: #F5A623; }
+        .cart-btn {
+            background: #F5A623;
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .cart-btn:hover { background: white; }
+
+        /* Footer */
+        footer {
+            background: #0055A5;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+    </style>
+    
+        {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">อินเตอร์<span>พลาน่า เทรดดิ้ง</span></div>
+        <div class="nav-links">
+            <a href="/">หน้าหลัก</a>
+            <a href="/shop/">สินค้า</a>
+            <a href="#">โปรโมชั่น</a>
+            <a href="#">ติดต่อเรา</a>
+        </div>
+        <a href="#" class="cart-btn">🛒 ตะกร้า</a>
+    </nav>
+
+    <!-- Content แต่ละหน้าจะมาแทนตรงนี้ -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 อินเตอร์พลาน่า เทรดดิ้ง. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

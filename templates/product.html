@@ -1,0 +1,381 @@
+{% extends 'base.html' %}
+
+{% block title %}รายละเอียดสินค้า{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Breadcrumb */
+    .breadcrumb {
+        padding: 15px 40px;
+        font-size: 14px;
+        color: #888;
+    }
+    .breadcrumb a { color: #0055A5; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Product Detail */
+    .product-detail {
+        display: flex;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        padding: 30px;
+    }
+
+    /* รูปซ้าย */
+    .product-gallery {
+        width: 450px;
+        flex-shrink: 0;
+    }
+    .main-img {
+        background: #f0f0f0;
+        height: 380px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 120px;
+        margin-bottom: 15px;
+    }
+    .thumb-list {
+        display: flex;
+        gap: 10px;
+    }
+    .thumb {
+        background: #f0f0f0;
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border 0.2s;
+    }
+    .thumb:hover { border: 2px solid #0055A5; }
+    .thumb.active { border: 2px solid #0055A5; }
+
+    /* รายละเอียดขวา */
+    .product-info {
+        flex: 1;
+    }
+    .product-badge {
+        background: #e94560;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+    .product-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #1a1a1a;
+    }
+    .product-rating {
+        color: #F5A623;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    .product-rating span {
+        color: #888;
+        font-size: 14px;
+        margin-left: 8px;
+    }
+    .product-price-box {
+        background: #f5f5f5;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .price-now {
+        color: #0055A5;
+        font-size: 32px;
+        font-weight: 700;
+    }
+    .price-old {
+        color: #aaa;
+        text-decoration: line-through;
+        font-size: 18px;
+        margin-left: 10px;
+    }
+    .price-save {
+        color: #e94560;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+    .product-desc {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    /* ปริมาณ */
+    .qty-box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .qty-label { font-weight: 600; font-size: 15px; }
+    .qty-control {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .qty-btn {
+        background: #f5f5f5;
+        border: none;
+        padding: 8px 15px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .qty-btn:hover { background: #0055A5; color: white; }
+    .qty-num {
+        padding: 8px 20px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* ปุ่ม */
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    .btn-cart {
+        flex: 1;
+        background: #0055A5;
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: 'Athiti', sans-serif;
+        transition: background 0.2s;
+    }
+    .btn-cart:hover { background: #003d7a; }
+    .btn-buy {
+        flex: 1;
+        background: #F5A623;
+        color: #333;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: 'Athiti', sans-serif;
+        transition: background 0.2s;
+    }
+    .btn-buy:hover { background: #e09000; }
+
+    /* ข้อมูลเพิ่มเติม */
+    .product-meta {
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+    .meta-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    .meta-label { font-weight: 600; color: #333; width: 100px; }
+
+    /* สินค้าที่เกี่ยวข้อง */
+    .related {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 40px;
+    }
+    .section-title {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border-left: 4px solid #F5A623;
+        padding-left: 12px;
+    }
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-5px); }
+    .card-img {
+        background: #f0f0f0;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 50px;
+    }
+    .card-info { padding: 12px; }
+    .card-name { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    .card-price { color: #0055A5; font-weight: 700; font-size: 18px; }
+    .card-btn {
+        display: block;
+        background: #0055A5;
+        color: white;
+        text-align: center;
+        padding: 8px;
+        margin-top: 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        transition: background 0.2s;
+    }
+    .card-btn:hover { background: #F5A623; color: #333; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/">หน้าหลัก</a> › 
+        <a href="/shop/">สินค้า</a> › 
+        สินค้าตัวอย่าง 1
+    </div>
+
+    <!-- Product Detail -->
+    <div class="product-detail">
+
+        <!-- รูปซ้าย -->
+        <div class="product-gallery">
+            <div class="main-img">📦</div>
+            <div class="thumb-list">
+                <div class="thumb active">📦</div>
+                <div class="thumb">📦</div>
+                <div class="thumb">📦</div>
+                <div class="thumb">📦</div>
+            </div>
+        </div>
+
+        <!-- รายละเอียดขวา -->
+        <div class="product-info">
+            <span class="product-badge">ลด 50%</span>
+            <div class="product-title">สินค้าตัวอย่าง 1</div>
+            <div class="product-rating">
+                ★★★★☆
+                <span>(128 รีวิว)</span>
+            </div>
+
+            <div class="product-price-box">
+                <span class="price-now">฿299</span>
+                <span class="price-old">฿599</span>
+                <div class="price-save">ประหยัด ฿300 (50%)</div>
+            </div>
+
+            <div class="product-desc">
+                รายละเอียดสินค้าตัวอย่าง สินค้าคุณภาพดี ผ่านการรับรองมาตรฐาน
+                เหมาะสำหรับการใช้งานทั่วไป ทนทาน ใช้งานได้ยาวนาน
+                มีบริการหลังการขายครบครัน
+            </div>
+
+            <!-- ปริมาณ -->
+            <div class="qty-box">
+                <span class="qty-label">จำนวน</span>
+                <div class="qty-control">
+                    <button class="qty-btn">−</button>
+                    <span class="qty-num">1</span>
+                    <button class="qty-btn">+</button>
+                </div>
+            </div>
+
+            <!-- ปุ่ม -->
+            <div class="btn-group">
+                <button class="btn-cart">🛒 เพิ่มลงตะกร้า</button>
+                <button class="btn-buy">⚡ ซื้อเลย</button>
+            </div>
+
+            <!-- ข้อมูลเพิ่มเติม -->
+            <div class="product-meta">
+                <div class="meta-item">
+                    <span class="meta-label">หมวดหมู่</span>
+                    <span>อิเล็กทรอนิกส์</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">แบรนด์</span>
+                    <span>ตัวอย่าง Brand</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">จัดส่ง</span>
+                    <span>ฟรีเมื่อซื้อครบ ฿500</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">รับประกัน</span>
+                    <span>1 ปี</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- สินค้าที่เกี่ยวข้อง -->
+    <div class="related">
+        <div class="section-title">สินค้าที่เกี่ยวข้อง</div>
+        <div class="related-grid">
+
+            <div class="product-card">
+                <div class="card-img">📦</div>
+                <div class="card-info">
+                    <div class="card-name">สินค้าที่เกี่ยวข้อง 1</div>
+                    <div class="card-price">฿199</div>
+                    <a href="#" class="card-btn">เพิ่มลงตะกร้า</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-img">📦</div>
+                <div class="card-info">
+                    <div class="card-name">สินค้าที่เกี่ยวข้อง 2</div>
+                    <div class="card-price">฿349</div>
+                    <a href="#" class="card-btn">เพิ่มลงตะกร้า</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-img">📦</div>
+                <div class="card-info">
+                    <div class="card-name">สินค้าที่เกี่ยวข้อง 3</div>
+                    <div class="card-price">฿499</div>
+                    <a href="#" class="card-btn">เพิ่มลงตะกร้า</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-img">📦</div>
+                <div class="card-info">
+                    <div class="card-name">สินค้าที่เกี่ยวข้อง 4</div>
+                    <div class="card-price">฿699</div>
+                    <a href="#" class="card-btn">เพิ่มลงตะกร้า</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}
